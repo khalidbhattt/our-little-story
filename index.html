@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>For Mehreena — From Khalid ❤️</title>
+<meta name="theme-color" content="#12070d">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#090509;color:#fff;font-family:Georgia,"Times New Roman",serif}
+body{overflow-x:hidden}
+.screen{min-height:100svh;display:none;align-items:center;justify-content:center;padding:28px 20px;position:relative;overflow:hidden}
+.screen.active{display:flex;animation:fade .8s ease}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.bg{position:absolute;inset:0;background:
+ radial-gradient(circle at 20% 20%,rgba(255,92,138,.18),transparent 28%),
+ radial-gradient(circle at 80% 80%,rgba(255,178,112,.10),transparent 30%),
+ linear-gradient(145deg,#090509,#180a12 55%,#090509);z-index:-2}
+.glow{position:absolute;width:320px;height:320px;border-radius:50%;filter:blur(70px);background:rgba(255,70,120,.13);z-index:-1}
+.card{width:min(700px,100%);text-align:center}
+.kicker{letter-spacing:.28em;text-transform:uppercase;font-size:11px;opacity:.7;margin-bottom:18px}
+h1{font-size:clamp(40px,11vw,82px);line-height:.95;margin:0 0 22px;font-weight:500}
+h2{font-size:clamp(28px,7vw,48px);line-height:1.05;margin:0 0 18px;font-weight:500}
+p{font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.75;font-size:16px;color:#f5e9ed}
+.small{opacity:.72;font-size:13px}
+button{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:13px 22px;font-size:14px;cursor:pointer;backdrop-filter:blur(8px);transition:.25s}
+button:hover{transform:translateY(-2px);background:rgba(255,255,255,.14)}
+.heart{font-size:50px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.photo{width:min(420px,92vw);max-height:68svh;object-fit:cover;border-radius:24px;box-shadow:0 25px 80px rgba(0,0,0,.55);display:block;margin:0 auto 22px}
+.photo.wide{width:min(620px,94vw)}
+.caption{font-size:18px;font-style:italic;color:#ffe7ef;margin:12px auto 24px;max-width:600px}
+.counter{font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:12px;letter-spacing:.2em;opacity:.65;margin-top:18px}
+.reveal{margin:18px auto 0;max-width:560px}
+.reveal p{font-size:19px}
+.timeline{display:grid;gap:12px;text-align:left;margin:28px auto;max-width:580px}
+.item{padding:16px 18px;border-left:2px solid rgba(255,130,165,.6);background:rgba(255,255,255,.045);border-radius:0 14px 14px 0}
+.item strong{display:block;color:#ffd8e4;margin-bottom:5px}
+.quote{font-size:clamp(22px,5vw,34px);line-height:1.35;font-style:italic}
+.audioBox{padding:24px;border:1px solid rgba(255,255,255,.14);border-radius:24px;background:rgba(255,255,255,.055)}
+audio{width:100%;margin-top:16px}
+.dots{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:20}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25)}
+.dot.on{background:#ff9fbd;box-shadow:0 0 12px #ff9fbd}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+.fh{position:absolute;bottom:-30px;animation:float 5s linear forwards;opacity:.75}
+@keyframes float{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.hidden{display:none!important}
+.final h1{font-size:clamp(44px,12vw,90px)}
+.final p{font-size:18px}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+<div class="hearts" id="hearts"></div>
+<div class="dots" id="dots"></div>
+
+<script>
+const photos = [
+  "media/photo1.jpg","media/photo2.jpg","media/photo3.jpg",
+  "media/photo4.jpg","media/photo5.jpg","media/photo6.jpg"
+];
+
+const screens = [
+{type:"intro",kicker:"A little world I made for you",title:"Mehreena",text:"Before you continue… give me a few minutes of your heart.",button:"Tap to begin ❤️"},
+{type:"photo",img:photos[0],kicker:"Chapter I · November",title:"It started in November.",caption:"I didn't know that our first meeting would become the beginning of one of the most important stories of my life.",button:"Keep going →"},
+{type:"photo",img:photos[1],kicker:"Three years and more",title:"And somehow… it became us.",caption:"3+ years. So many conversations, memories, arguments, laughs, silences and moments I wish I could replay forever.",button:"There’s more →"},
+{type:"reveal",kicker:"Things I notice",title:"It's never been just one thing.",items:[
+"Your smile — the kind that can change my entire mood.",
+"Your height — somehow one of those little things I find ridiculously beautiful.",
+"The way you take care of things at home. I notice more than I say.",
+"The care you have for the people you love.",
+"And the way your mother has cared for me — that has a place in my heart too."
+],button:"One more thing →"},
+{type:"photo",img:photos[2],kicker:"A memory",title:"Some pictures are more than pictures.",caption:"They become little time machines. You look at them and suddenly you're back there again.",button:"Next memory →"},
+{type:"photo",img:photos[3],kicker:"The girl I look at",title:"Sometimes I just look at you.",caption:"And I don't need a reason. I just feel lucky that, in this huge world, our paths crossed.",button:"Continue →"},
+{type:"timeline",kicker:"Our little history",title:"If our story had chapters…",button:"Read the next chapter →"},
+{type:"photo",img:photos[4],kicker:"Still you",title:"After everything… you.",caption:"Not a perfect story. Not a story without difficult days. Just a real one — ours.",button:"I saved something for you 🎙️"},
+{type:"audio",kicker:"Don't skip this one",title:"Listen to me.",text:"Put your phone somewhere quiet. Press play. And just listen.",button:"I've listened ❤️"},
+{type:"photo",img:photos[5],kicker:"The part I can't explain",title:"There are feelings I can't fit into a paragraph.",caption:"So I'll keep choosing the simple truth: you matter to me more than you probably realize.",button:"Last surprise →"},
+{type:"final",kicker:"From Khalid",title:"If I could go back…",text:"I would still want to meet you in November. I would still want the conversations, the laughter, the memories, and even the difficult chapters — because they all led me here, to you.<br><br>I don't know exactly what every tomorrow will look like. But I know what I want my heart to remember: that for more than three years, there was a girl named Mehreena who became a part of my life in a way I can never call ordinary.<br><br>Thank you for every little thing you did, every moment you stayed, every smile, every bit of care. And please remember this one thing whenever you doubt what you mean to me:<br><br><span class='quote'>“Some people enter your life. You became a part of mine.”</span><br><br><b>Happy memories, my love. ❤️</b>",button:"Start again from the beginning ↺"}
+];
+
+let i=-1;
+const app=document.getElementById("app");
+const dots=document.getElementById("dots");
+
+function heartBurst(){
+  const box=document.getElementById("hearts");
+  for(let n=0;n<8;n++){
+    const s=document.createElement("span");
+    s.className="fh";
+    s.textContent=["❤️","♡","♥","✨"][Math.floor(Math.random()*4)];
+    s.style.left=(10+Math.random()*80)+"%";
+    s.style.fontSize=(14+Math.random()*22)+"px";
+    s.style.animationDuration=(3.5+Math.random()*3)+"s";
+    box.appendChild(s);
+    setTimeout(()=>s.remove(),7000);
+  }
+}
+function render(){
+  i=(i+1)%screens.length;
+  const s=screens[i];
+  app.innerHTML="";
+  const sec=document.createElement("section");
+  sec.className="screen active"+(s.type==="final"?" final":"");
+  sec.innerHTML=`<div class="bg"></div><div class="glow"></div><div class="card"></div>`;
+  const c=sec.querySelector(".card");
+
+  if(s.type==="intro"){
+    c.innerHTML=`<div class="heart">❤️</div><div class="kicker">${s.kicker}</div><h1>${s.title}</h1><p>${s.text}</p><button>${s.button}</button>`;
+  } else if(s.type==="photo"){
+    c.innerHTML=`<div class="kicker">${s.kicker}</div><h2>${s.title}</h2><img class="photo" src="${s.img}" alt=""><div class="caption">${s.caption}</div><button>${s.button}</button>`;
+  } else if(s.type==="reveal"){
+    c.innerHTML=`<div class="kicker">${s.kicker}</div><h2>${s.title}</h2><div class="reveal"></div><button>${s.button}</button>`;
+    const r=c.querySelector(".reveal");
+    s.items.forEach((x,idx)=>{
+      const b=document.createElement("button");
+      b.style.margin="7px";
+      b.textContent=`${idx+1} · Tap to reveal`;
+      b.onclick=()=>{b.textContent=x;b.style.borderColor="rgba(255,160,190,.55)";heartBurst()};
+      r.appendChild(b);
+    });
+  } else if(s.type==="timeline"){
+    c.innerHTML=`<div class="kicker">${s.kicker}</div><h2>${s.title}</h2>
+    <div class="timeline">
+      <div class="item"><strong>November</strong>The beginning. The first meeting that neither of us knew would matter this much.</div>
+      <div class="item"><strong>Then</strong>We kept talking. One memory became another.</div>
+      <div class="item"><strong>3+ years</strong>Life happened — beautiful days, hard days, and everything between them.</div>
+      <div class="item"><strong>Now</strong>I'm still here, still remembering the little things, still grateful that I met you.</div>
+    </div><button>${s.button}</button>`;
+  } else if(s.type==="audio"){
+    c.innerHTML=`<div class="kicker">${s.kicker}</div><h2>${s.title}</h2><p>${s.text}</p>
+      <div class="audioBox"><div class="heart">🎙️</div><audio controls preload="metadata"><source src="media/voice-note.m4a" type="audio/mp4">Your browser does not support this audio.</audio></div>
+      <br><button>${s.button}</button>`;
+  } else if(s.type==="final"){
+    c.innerHTML=`<div class="kicker">${s.kicker}</div><h1>${s.title}</h1><p>${s.text}</p><br><button>${s.button}</button>`;
+  }
+  app.appendChild(sec);
+  dots.innerHTML=screens.map((_,idx)=>`<span class="dot ${idx===i?'on':''}"></span>`).join("");
+  c.querySelector("button:last-of-type")?.addEventListener("click",()=>{
+    if(i===screens.length-1){i=-1;render()}else render();
+    heartBurst();
+  });
+  heartBurst();
+}
+render();
+</script>
+</body>
+</html>
